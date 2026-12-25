@@ -9,10 +9,8 @@ COPY docker/server.xml /usr/local/tomcat/conf/server.xml
 COPY web/ /usr/local/tomcat/webapps/ROOT/
 COPY src/java/ /tmp/src/
 
-# Libraries that GlassFish has but Tomcat does not, plus the Postgres driver
-ADD https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.4/postgresql-42.7.4.jar /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
-ADD https://repo1.maven.org/maven2/javax/servlet/jstl/1.2/jstl-1.2.jar /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
-ADD https://repo1.maven.org/maven2/com/sun/mail/javax.mail/1.6.2/javax.mail-1.6.2.jar /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
+# Libraries TIGO needs (kept in this repo, so nothing is downloaded here)
+COPY docker/lib/ /usr/local/tomcat/webapps/ROOT/WEB-INF/lib/
 
 # Compile the Java files
 RUN mkdir -p webapps/ROOT/WEB-INF/classes \

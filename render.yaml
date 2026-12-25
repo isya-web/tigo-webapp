@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: tigo-webapp
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /index.jsp
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tigo-db
+          property: connectionString
+      - key: TIGO_ADMIN_EMAIL
+        sync: false
+      - key: TIGO_ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: tigo-db
+    plan: free
+    region: singapore
+    databaseName: tigodb
